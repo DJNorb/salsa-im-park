@@ -35,23 +35,24 @@ const pfad = Astro.url.pathname;
 </script>
 
 <style>
-  .kopf { position: sticky; top: 0; z-index: 50; background: color-mix(in oklab, var(--creme) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linie); }
-  .kopf-reihe { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
-  .marke { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--tinte); text-decoration: none; }
-  .marke img { border-radius: 7px; }
-  .marke span::first-letter { color: var(--rot); }
-  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
-  nav a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--tinte); text-decoration: none; font-weight: 600; }
-  nav a:hover, nav a[aria-current='page'] { background: var(--papier); color: var(--rot); }
-  .menue-knopf { display: none; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 2px solid var(--tinte); border-radius: 999px; background: none; font: inherit; font-weight: 700; color: var(--tinte); cursor: pointer; }
-  .striche, .striche::before, .striche::after { display: block; width: 18px; height: 2px; background: currentColor; position: relative; }
-  .striche::before, .striche::after { content: ''; position: absolute; }
-  .striche::before { top: -6px; } .striche::after { top: 6px; }
-  @media (max-width: 760px) {
-    .menue-knopf { display: inline-flex; }
-    nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--creme); border-bottom: 1px solid var(--linie); padding: 12px 20px 20px; }
-    nav.offen { display: block; }
-    nav ul { flex-direction: column; }
-    nav a { min-height: 52px; font-size: 1.15rem; }
+  .kopf{position:sticky;top:0;z-index:50;background:var(--creme)}
+  .kopf-reihe{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+  .kopf .marke{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.35rem;color:var(--tinte);text-decoration:none}
+  .kopf .marke img{width:38px;height:38px}
+  .kopf nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+  .kopf nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:18px 3px 18px 3px;color:var(--tinte);text-decoration:none;font-weight:600}
+  .kopf nav a:hover{background:var(--papier)}
+  .kopf nav a[aria-current=page]{background:var(--gruen);color:#fff}
+  .menue-knopf{display:none;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:2px solid var(--tinte);border-radius:18px 4px 18px 4px;background:none;font:inherit;font-weight:600;color:var(--tinte);cursor:pointer}
+  .striche,.striche:before,.striche:after{display:block;width:18px;height:2px;background:currentColor;position:relative}
+  .striche:before,.striche:after{content:"";position:absolute}
+  .striche:before{top:-6px}
+  .striche:after{top:6px}
+  @media(max-width:760px){
+    .menue-knopf{display:inline-flex}
+    .kopf nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--creme);border-bottom:2px solid var(--tinte);padding:12px 20px 20px}
+    .kopf nav.offen{display:block}
+    .kopf nav ul{flex-direction:column}
+    .kopf nav a{min-height:52px;font-size:1.15rem}
   }
 </style>

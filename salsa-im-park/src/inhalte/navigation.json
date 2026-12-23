@@ -3,7 +3,7 @@
   "menue": [
     { "titel": "Start", "link": "/" },
     { "titel": "Termine", "link": "/#termine" },
-    { "titel": "Bilder", "link": "/Pictures/" },
+    { "titel": "Bilder", "link": "/#bilder" },
     { "titel": "Location", "link": "/#location" },
     { "titel": "Kontakt", "link": "/#kontakt" }
   ],

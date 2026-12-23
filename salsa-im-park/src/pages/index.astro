@@ -1,26 +1,30 @@
 ---
 import Basis from '../layouts/Basis.astro';
 import Termine from '../komponenten/Termine.astro';
-import NaechsterTermin from '../komponenten/NaechsterTermin.astro';
 import Fotoraster from '../komponenten/Fotoraster.astro';
 import LocationPartnerDJ from '../komponenten/LocationPartnerDJ.astro';
 import startseite from '../inhalte/startseite.json';
 import location from '../inhalte/location.json';
 import { alleGalerien } from '../lib/galerien.js';
 
-const neueste = alleGalerien()[0];
-const vorschau = neueste ? neueste.fotos.slice(0, startseite.bilder.anzahlVorschau) : [];
+// Fotoserien nach Sortierdatum auf die Bereiche aus startseite.json verteilen
+const serien = alleGalerien();
+const bereiche = startseite.bilder.bereiche.map((b, i) => ({
+  ...b,
+  id: `fotos-${i + 1}`,
+  fotos: serien.filter((s) => (!b.von || (s.datum ?? '') >= b.von) && (!b.bis || (s.datum ?? '') <= b.bis)).flatMap((s) => s.fotos),
+})).filter((b) => b.fotos.length > 0);
+const vorschau = startseite.bilder.anzahlVorschau;
 ---
 <Basis strukturdaten>
   <section class="held">
     <div class="inhalt held-raster">
       <div class="held-text">
-        <h1>{startseite.ueberschrift}</h1>
+        <h1><img class="logo" src={startseite.logo} alt={startseite.ueberschrift} /></h1>
         <p class="unterzeile">Salsa, Bachata &amp; Kizomba unter freiem Himmel – {location.name}, {location.ort}</p>
-        <NaechsterTermin variante="kompakt" />
         <div class="knoepfe">
           <a class="knopf" href="#termine">Alle Termine</a>
-          <a class="knopf hell" href="/Pictures/">Bilder ansehen</a>
+          <a class="knopf hell" href="#bilder">Bilder ansehen</a>
         </div>
       </div>
       <img class="banner" src={startseite.banner.bild} alt={startseite.banner.alt} fetchpriority="high" />
@@ -29,29 +33,53 @@ const vorschau = neueste ? neueste.fotos.slice(0, startseite.bilder.anzahlVorsch
 
   <Termine />
 
-  <section class="inhalt abschnitt" aria-labelledby="bilder-titel">
-    <div class="zeile">
-      <h2 id="bilder-titel">{startseite.bilder.ueberschrift}</h2>
-      <a class="knopf hell" href="/Pictures/">Alle Bilder</a>
-    </div>
-    {vorschau.length > 0
-      ? <Fotoraster fotos={vorschau} galerieId="start" />
-      : <a href="/Pictures/"><img class="collage" src={startseite.bilder.collage.bild} alt={startseite.bilder.collage.alt} loading="lazy" /></a>}
+  <section class="inhalt abschnitt" id="bilder" aria-labelledby="bilder-titel">
+    {bereiche.map((b, i) => (
+      <div class="sammlung">
+        <div class="zeile">
+          <h2 id={i === 0 ? 'bilder-titel' : undefined}>{b.ueberschrift}</h2>
+          {b.fotos.length > vorschau && <button class="knopf hell mehr" type="button" aria-expanded="false" aria-controls={b.id}>Alle {b.fotos.length} Bilder zeigen</button>}
+        </div>
+        <Fotoraster fotos={b.fotos} galerieId={b.id} vorschau={vorschau} />
+      </div>
+    ))}
+    {bereiche.length === 0 && <img id="bilder-titel" class="collage" src={startseite.bilder.collage.bild} alt={startseite.bilder.collage.alt} loading="lazy" />}
   </section>
 
   <LocationPartnerDJ />
 </Basis>
 
+<script>
+  document.querySelectorAll('.mehr').forEach((knopf) => {
+    const raster = document.getElementById(knopf.getAttribute('aria-controls'));
+    const text = knopf.textContent;
+    knopf.addEventListener('click', () => {
+      const alle = raster.classList.toggle('alle');
+      knopf.setAttribute('aria-expanded', String(alle));
+      knopf.textContent = alle ? 'Weniger zeigen' : text;
+    });
+  });
+</script>
+
 <style>
-  .held { background: radial-gradient(120% 90% at 85% 10%, #fde3b8 0%, transparent 60%), var(--creme); padding-block: clamp(40px, 7vw, 88px); }
-  .held-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-  .held-text { display: flex; flex-direction: column; gap: 22px; align-items: stretch; }
-  .held-text > * { align-self: flex-start; }
-  h1 { color: var(--rot); }
-  .unterzeile { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 30ch; }
-  .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
-  .banner { width: 100%; border-radius: var(--radius); box-shadow: 0 30px 60px -30px rgba(80, 30, 10, .45); }
-  .zeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
-  .collage { border-radius: var(--radius); max-width: 640px; }
-  @media (max-width: 820px) { .held-raster { grid-template-columns: 1fr; } .banner { order: -1; } }
+  .held{padding-block:clamp(16px,3vw,40px) clamp(24px,4vw,56px)}
+  .held-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(24px,3vw,40px);align-items:center}
+  .held-text{display:flex;flex-direction:column;gap:24px;align-items:stretch}
+  .held-text>.knoepfe,.held-text>h1,.held-text>.unterzeile{align-self:flex-start}
+  .logo{width:clamp(240px,26vw,350px);height:auto}
+  .unterzeile{font-size:clamp(1.1rem,2vw,1.3rem);line-height:1.4;max-width:30ch}
+  .knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+  .banner{aspect-ratio:1884/1400;max-width:none;width:calc(100% + clamp(0px,(100vw - var(--breite))/2 - 16px,120px))}
+  .zeile{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+  .sammlung{display:flex;flex-direction:column;gap:20px}
+  .sammlung+.sammlung{margin-top:24px}
+  button.mehr{background:none;font:inherit;font-weight:600;cursor:pointer}
+  .collage{border-radius:var(--radius);max-width:640px}
+
+
+  /* Bilder: Fläche im Blattgrün über die ganze Breite */
+  .abschnitt[aria-labelledby=bilder-titel]{color:#fff;background:var(--gruen);box-shadow:0 0 0 100vmax var(--gruen);clip-path:inset(0 -100vmax)}
+  .abschnitt[aria-labelledby=bilder-titel] .knopf.hell{color:#fff;border-color:#fff}
+  .abschnitt[aria-labelledby=bilder-titel] .knopf.hell:hover{background:#fff;color:var(--tinte)}
+  @media(max-width:820px){.held-raster{grid-template-columns:minmax(0,1fr)}.banner{order:-1;width:100%}}
 </style>

@@ -1,8 +1,11 @@
 {
   "_erklaerung": "Angaben zu DJ Norb auf der Startseite.",
   "name": "DJ Norb",
-  "bild": "/_Media/DJ-Norb_2026.jpg",
-  "alt": "DJ Norb Salsa Bachata Kizomba",
+  "bild": "/_Media/dj-norb-portraet.webp",
+  "alt": "Liniengrafik: Mann mit Kopfhörern und Fliege, die Augen geschlossen",
+  "logo": "/_Media/dj-norb-logo.svg",
   "link": "http://www.dj-norb.de/",
+  "instagram": "https://www.instagram.com/dr_dj_norb/",
+  "facebook": "https://www.facebook.com/deejayNorb/",
   "ornament": "/_Media/salsa_cubana_new_york_style_med.png"
 }

@@ -1,20 +1,32 @@
 {
   "_erklaerung": "Texte und Bilder der Startseite. Flyer: neues Bild nach public/_Media/ legen und bei flyer.bild eintragen. Ausblenden mit anzeigen: false.",
   "ueberschrift": "Salsa im Park",
+  "logo": "/_Media/salsa-im-park-logo-2027.svg",
   "banner": {
-    "bild": "/_Media/salsa_im_park_fuerth_backgr_med-2_2026.png",
-    "alt": "Salsa im Park Fuerth 2019 Bachata Kizomba unter freiem Himmel"
+    "bild": "/_Media/salsa-im-park-blatt-2027.svg",
+    "alt": "Salsa im Park, Freilichtbühne Stadtparkcafé Fürth, Open Air: grünes Blatt mit der Silhouette von Fürth"
   },
   "wetterhinweis": "Salsa im Park findet einmal monatlich statt. Bei schlechtem Wetter gibt es jeweils einen Ausweichtermin. Ob ein Event stattfindet, wird spätestens am Veranstaltungstag um 12:00 Uhr hier bekannt gegeben.",
   "keinTermin": "Die nächsten Termine werden hier bekannt gegeben.",
   "flyer": {
     "anzeigen": true,
-    "bild": "/_Media/2027_Saison_Salsaflyer Park Termine stehen_02_1080 x 1510.jpg",
+    "bild": "/_Media/salsa-im-park-flyer-2027-blatt.jpg",
     "alt": "Salsa im Park Flyer 2027 – Terminübersicht",
-    "link": "/Pictures/"
+    "link": "/#bilder"
   },
   "bilder": {
-    "ueberschrift": "Salsa im Park Bilder",
+    "bereiche": [
+      {
+        "ueberschrift": "Bilder bis 2026",
+        "von": "2020-01-01",
+        "bis": ""
+      },
+      {
+        "ueberschrift": "Bilder bis 2019",
+        "von": "",
+        "bis": "2019-12-31"
+      }
+    ],
     "collage": {
       "bild": "/_Media/sip_fuerth_salsa_collage2.gif",
       "alt": "Salsa im Park Fürth – Collage"

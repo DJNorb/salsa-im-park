@@ -37,17 +37,25 @@ const a = anzeige(aktuelleLage());
 </script>
 
 <style>
-  .naechster { display: flex; flex-direction: column; gap: 14px; }
-  .warnung { background: #8f2410; color: #fff; font-weight: 700; font-size: 1.1rem; padding: 16px 20px; border-radius: var(--radius); max-width: 760px; }
-  .box { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; background: var(--papier); border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); box-shadow: 0 1px 0 var(--linie), 0 20px 40px -28px rgba(80, 30, 10, .35); }
-  .kompakt .box { display: flex; padding: 18px 22px; border: 1px solid var(--linie); box-shadow: none; }
-  .kompakt .warnung { font-size: 1rem; }
-  .kalender { width: 120px; aspect-ratio: 1; border-radius: var(--radius); background: var(--rot); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .kalender .t { font-size: 3.4rem; font-weight: 800; line-height: 1; }
-  .kalender .m { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
-  .text { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-  .datum { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.15; }
-  .kompakt .datum { font-size: 1.35rem; }
-  [hidden] { display: none !important; }
-  @media (max-width: 520px) { .box { grid-template-columns: 1fr; } .kalender { width: 96px; } }
+  .naechster{display:flex;flex-direction:column;gap:14px}
+  [hidden]{display:none!important}
+  .warnung{background:var(--orange);color:var(--tinte);font-weight:700;font-size:1.1rem;padding:16px 22px;border-radius:var(--radius);max-width:760px}
+  .box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,44px);align-items:center;background:var(--papier);border-radius:56px 4px 56px 4px;padding:clamp(24px,4vw,40px)}
+  .box .text{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .box .text>.leise{color:var(--tinte);font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;line-height:1.2;padding-bottom:8px;margin-bottom:6px;position:relative}
+  .box .text>.leise:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:var(--tinte)}
+  .box .datum{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.1;font-weight:700}
+  .box .datum+span{font-weight:600;font-size:1.15rem}
+  .box .status{margin-top:8px}
+  .kompakt .box{display:block;background:none;padding:0;border-radius:0}
+  .kompakt .box .datum{font-size:clamp(1.75rem,2.7vw,2.2rem)}
+  .kompakt .box .status{background:var(--papier)}
+  .kompakt .box .status.ok{background:var(--gruen)}
+  .kompakt .box .status.abgesagt{background:var(--orange)}
+  .kompakt .box .status.ausweich{background:var(--sonne)}
+  .kompakt .warnung{font-size:1rem}
+  .kalender{width:168px;height:124px;border-radius:var(--blatt);transform:rotate(-6deg);background:var(--orange);color:var(--tinte);display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .kalender .t{font-size:3.4rem;font-weight:700;line-height:.95}
+  .kalender .m{font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:1.1rem;line-height:1.1}
+  @media(max-width:560px){.box{grid-template-columns:1fr}.kalender{width:136px;height:100px}.kalender .t{font-size:2.7rem}}
 </style>

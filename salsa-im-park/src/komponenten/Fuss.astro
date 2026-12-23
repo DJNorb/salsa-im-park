@@ -10,6 +10,7 @@ const mail = `mailto:${kontakt.email}?subject=${encodeURIComponent(kontakt.betre
       <span class="marke">{website.name}</span>
       <p>Kontakt &amp; Anfragen</p>
       <a class="mail" href={mail}>{kontakt.email}</a>
+      {kontakt.newsletterLink && <a href={kontakt.newsletterLink} target="_blank" rel="noopener">{kontakt.newsletterText} ↗</a>}
     </div>
     <nav aria-label="Rechtliches" class="spalte">
       {navigation.fusszeile.map((l) => <a href={l.link}>{l.titel}</a>)}
@@ -22,12 +23,14 @@ const mail = `mailto:${kontakt.email}?subject=${encodeURIComponent(kontakt.betre
 </footer>
 
 <style>
-  .fuss { background: var(--tinte); color: #f3e9dc; padding-block: 56px; }
-  .fuss a { color: #fff; }
-  .fuss a:hover { color: var(--sonne); }
-  .fuss-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; align-items: start; }
-  .spalte { display: flex; flex-direction: column; gap: 8px; }
-  .marke { font-weight: 800; font-size: 1.4rem; color: #fff; }
-  .mail { font-size: 1.2rem; font-weight: 700; }
-  .unten { color: #cbbcaa; }
+  /* Fuß: Fürther Silhouette wächst aus der dunklen Fläche */
+  .fuss{--sil:max(25.39vw,210px);position:relative;margin-top:calc(var(--sil) - 1px);background:var(--tinte);color:#d5ebe2;padding-block:32px 56px}
+  .fuss:before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--sil);background:url(/_Media/fuerth-silhouette-2027.svg) 28% bottom/auto 100% no-repeat;pointer-events:none}
+  .fuss a{color:#fff}
+  .fuss a:hover{color:var(--sonne)}
+  .fuss-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;align-items:start}
+  .spalte{display:flex;flex-direction:column;gap:8px}
+  .fuss .marke{font-weight:700;font-size:1.5rem;color:var(--sonne)}
+  .fuss .mail{font-size:1.2rem;font-weight:600}
+  .unten{color:#a9cfc1}
 </style>

@@ -60,6 +60,7 @@ collections:
         fields:
           - { name: _erklaerung, widget: hidden, required: false }
           - { name: ueberschrift, label: Überschrift, widget: string }
+          - { name: logo, label: Logo (steht anstelle der Überschrift), widget: image }
           - name: banner
             label: Bild rechts oben (Banner)
             widget: object
@@ -80,7 +81,15 @@ collections:
             label: Bereich „Bilder“
             widget: object
             fields:
-              - { name: ueberschrift, label: Überschrift, widget: string }
+              - name: bereiche
+                label: Fotobereiche (Serien werden nach ihrem Sortierdatum zugeordnet)
+                label_singular: Fotobereich
+                widget: list
+                summary: '{{ueberschrift}}'
+                fields:
+                  - { name: ueberschrift, label: Überschrift, widget: string }
+                  - { name: von, label: Serien ab Datum (JJJJ-MM-TT, leer = ohne Grenze), widget: string, required: false }
+                  - { name: bis, label: Serien bis Datum (JJJJ-MM-TT, leer = ohne Grenze), widget: string, required: false }
               - name: collage
                 label: Ersatzbild (wenn keine Galerie vorhanden)
                 widget: object
@@ -126,6 +135,8 @@ collections:
         fields:
           - { name: _erklaerung, widget: hidden, required: false }
           - { name: ueberschrift, label: Überschrift, widget: string }
+          - { name: logo, label: Logo, widget: image }
+          - { name: logoAlt, label: Bildbeschreibung des Logos, widget: string }
           - { name: name, label: Name des Ortes, widget: string }
           - { name: strasse, label: Straße, widget: string }
           - { name: plz, label: PLZ, widget: string }
@@ -155,9 +166,12 @@ collections:
         fields:
           - { name: _erklaerung, widget: hidden, required: false }
           - { name: name, label: Name, widget: string }
-          - { name: bild, label: Foto, widget: image }
+          - { name: bild, label: Bild oben, widget: image }
           - { name: alt, label: Bildbeschreibung, widget: string }
+          - { name: logo, label: Logo, widget: image }
           - { name: link, label: Website, widget: string }
+          - { name: instagram, label: Instagram-Profil, widget: string }
+          - { name: facebook, label: Facebook-Profil, widget: string }
           - { name: ornament, label: Ornament-Linie, widget: image }
       - name: kontakt
         label: Kontakt
@@ -167,6 +181,8 @@ collections:
           - { name: _erklaerung, widget: hidden, required: false }
           - { name: email, label: E-Mail, widget: string }
           - { name: betreff, label: Betreff der E-Mail, widget: string }
+          - { name: newsletterText, label: Text des Newsletter-Links, widget: string, required: false }
+          - { name: newsletterLink, label: Newsletter-Link (leer = nicht anzeigen), widget: string, required: false }
           - { name: copyright, label: Copyright (Jahr kommt automatisch), widget: string }
 
   - name: recht
